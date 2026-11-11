@@ -1,1 +1,6 @@
-<button>{{Content()}}</button>
+<a class="btn"
+   [routerLink]="link()"
+   routerLinkActive="active"
+   [routerLinkActiveOptions]="{ exact: true }">
+  {{ Content() }}
+</a>

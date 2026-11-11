@@ -1,5 +1,6 @@
-button {
+a {
   display: inline-block;
+  text-decoration: none;
   padding: 8px 14px;
   border-radius: 8px;
   font-weight: 500;
@@ -7,7 +8,7 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+a:hover {
   background: #fff1e8;
   color: #e8590c;
 }
