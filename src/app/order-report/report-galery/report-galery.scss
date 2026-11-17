@@ -1,0 +1,73 @@
+.main {
+  position: relative;
+  height: 380px;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.image-1 {
+  background: linear-gradient(135deg, #1a0d40, #731473 55%, #d94d1a);
+}
+
+.image-2 {
+  background: linear-gradient(160deg, #10082e, #5c1170 50%, #c2410c);
+}
+
+.image-3 {
+  background: linear-gradient(120deg, #200a3a, #8a1a5c 60%, #e8590c);
+}
+
+/* zaznana žival */
+.spot {
+  position: absolute;
+  width: 34px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffe066;
+  box-shadow: 0 0 18px 8px rgba(255, 138, 0, 0.6);
+}
+
+.spot::after {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  border: 2px dashed #ffffff;
+  border-radius: 50%;
+}
+
+.image-1 .spot-a { top: 30%; left: 25%; }
+.image-1 .spot-b { top: 60%; left: 65%; }
+.image-2 .spot-a { top: 45%; left: 40%; }
+.image-2 .spot-b { top: 20%; left: 72%; }
+.image-3 .spot-a { top: 65%; left: 20%; }
+.image-3 .spot-b { top: 35%; left: 55%; }
+
+.label {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.thumb {
+  width: 90px;
+  height: 60px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.thumb.selected {
+  border-color: #e8590c;
+}

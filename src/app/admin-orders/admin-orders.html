@@ -1,0 +1,62 @@
+<div class="admin">
+  <app-admin-side-panel />
+
+  <div class="admin-content">
+    <h1>Vsa naročila</h1>
+
+    <app-orders-filters
+      [active]="filter()"
+      (filterChange)="filter.set($event)"
+      (searchChange)="search.set($event)" />
+
+    <app-order-container>
+      <app-order
+        name="Pregled gozda pred lovom"
+        location="Lovišče Haloze, 18 ha"
+        date="21. 11. 2026, zvečer"
+        price="270 €"
+        status="Potrjeno"
+        [hidden]="isHidden('Pregled gozda pred lovom', 'Potrjeno')" />
+
+      <app-order
+        name="Pregled travnika pred košnjo"
+        location="Markovci, 6 ha"
+        date="23. 11. 2026, zjutraj"
+        price="60 €"
+        status="Oddano"
+        [hidden]="isHidden('Pregled travnika pred košnjo', 'Oddano')" />
+
+      <app-order
+        name="Iskanje pobeglega konja"
+        location="Ormož, okolica"
+        date="18. 11. 2026, ponoči"
+        price="60 € / uro"
+        status="Oddano"
+        [hidden]="isHidden('Iskanje pobeglega konja', 'Oddano')" />
+
+      <app-order
+        name="Pregled strehe in objekta"
+        location="Ptuj, Volkmerjeva 12"
+        date="20. 11. 2026, podnevi"
+        price="po dogovoru"
+        status="Potrjeno"
+        [hidden]="isHidden('Pregled strehe in objekta', 'Potrjeno')" />
+
+      <app-order
+        name="Pregled travnika pred košnjo"
+        location="Ptuj, Rogoznica, 4,2 ha"
+        date="12. 5. 2026, zjutraj"
+        price="42 €"
+        status="Opravljeno"
+        [hidden]="isHidden('Pregled travnika pred košnjo', 'Opravljeno')" />
+
+      <app-order
+        name="Pregled gozda pred lovom"
+        location="Lovišče Haloze, 12 ha"
+        date="3. 10. 2026, zvečer"
+        price="180 €"
+        status="Opravljeno"
+        [hidden]="isHidden('Pregled gozda pred lovom', 'Opravljeno')" />
+    </app-order-container>
+  </div>
+</div>

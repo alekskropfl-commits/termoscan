@@ -1,0 +1,21 @@
+<div class="galery">
+  <div [class]="'main image-' + selected()">
+    <span class="spot spot-a"></span>
+    <span class="spot spot-b"></span>
+    <span class="label">Posnetek {{ selected() }} od 3</span>
+  </div>
+
+  <div class="thumbs">
+    <button type="button" class="thumb image-1"
+            [class.selected]="selected() === 1"
+            (click)="selected.set(1)"></button>
+
+    <button type="button" class="thumb image-2"
+            [class.selected]="selected() === 2"
+            (click)="selected.set(2)"></button>
+
+    <button type="button" class="thumb image-3"
+            [class.selected]="selected() === 3"
+            (click)="selected.set(3)"></button>
+  </div>
+</div>

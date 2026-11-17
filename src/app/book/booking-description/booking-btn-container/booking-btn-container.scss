@@ -1,0 +1,35 @@
+.btns {
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 14px 20px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary {
+  flex: 1;
+  border: 1px solid #e6e3df;
+  background: #ffffff;
+  color: #1c1c1e;
+}
+
+.primary {
+  flex: 2;
+  border: none;
+  background: #e8590c;
+  color: #ffffff;
+}
+
+.primary:hover {
+  background: #c94c0a;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

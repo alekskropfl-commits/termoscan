@@ -1,0 +1,89 @@
+<form class="panel">
+
+  <!-- 1. korak: storitev -->
+  <section [hidden]="booking.step() !== 1">
+    <h2>Katero storitev potrebujete?</h2>
+
+    <label class="option">
+      <input type="radio" name="service"
+             (change)="booking.selectService('Pregled travnika pred košnjo', 10)" />
+      <span class="option-title">Pregled travnika pred košnjo</span>
+      <span class="option-price">10 € / ha</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="service"
+             (change)="booking.selectService('Pregled gozda pred lovom', 15)" />
+      <span class="option-title">Pregled gozda pred lovom</span>
+      <span class="option-price">15 € / ha</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="service"
+             (change)="booking.selectService('Iskanje pobeglih živali', 0)" />
+      <span class="option-title">Iskanje pobeglih živali</span>
+      <span class="option-price">60 € / uro</span>
+    </label>
+
+    <label class="option">
+      <input type="radio" name="service"
+             (change)="booking.selectService('Pregled strehe in objekta', 0)" />
+      <span class="option-title">Pregled strehe in objekta</span>
+      <span class="option-price">po dogovoru</span>
+    </label>
+  </section>
+
+  <!-- 2. korak: lokacija -->
+  <section [hidden]="booking.step() !== 2">
+    <h2>Kje naj opravimo pregled?</h2>
+
+    <div class="field">
+      <label for="address">Naslov ali parcela</label>
+      <input id="address" type="text" placeholder="npr. Ptuj, Rogoznica – parc. 512/3" />
+    </div>
+
+    <div class="field">
+      <label for="note">Opomba za pilota (neobvezno)</label>
+      <textarea id="note" rows="3" placeholder="npr. dostop s ceste ob gozdu"></textarea>
+    </div>
+
+    <p class="hint">Na zemljevidu desno označite območje pregleda.</p>
+  </section>
+
+  <!-- 3. korak: termin -->
+  <section [hidden]="booking.step() !== 3">
+    <h2>Kdaj naj pridemo?</h2>
+
+    <div class="field-row">
+      <div class="field">
+        <label for="date">Želeni datum</label>
+        <input id="date" type="date" />
+      </div>
+
+      <div class="field">
+        <label for="time">Čas pregleda</label>
+        <select id="time">
+          <option>Zjutraj</option>
+          <option>Podnevi</option>
+          <option>Zvečer</option>
+          <option>Ponoči</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="hint">Izbrana storitev: <strong>{{ booking.service() }}</strong></p>
+  </section>
+
+  <!-- 4. potrditev -->
+  <section class="done" [hidden]="booking.step() !== 4">
+    <h2>Hvala za naročilo!</h2>
+    <p>
+      Naročilo za <strong>{{ booking.service() }}</strong> smo prejeli.
+      O potrditvi in točnem terminu vas obvestimo po e-pošti.
+    </p>
+    <a class="done-link" routerLink="/moja-narocila">Pojdi na moja naročila</a>
+  </section>
+
+  <app-booking-sum [hidden]="booking.step() === 4" />
+  <app-booking-btn-container [hidden]="booking.step() === 4" />
+</form>

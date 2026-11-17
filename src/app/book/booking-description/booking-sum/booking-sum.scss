@@ -1,0 +1,27 @@
+.sum {
+  display: flex;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #fff1e8;
+}
+
+.right {
+  text-align: right;
+}
+
+.sum-label {
+  display: block;
+  font-size: 14px;
+  color: #6b6b70;
+}
+
+.sum-value {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.price {
+  color: #e8590c;
+}

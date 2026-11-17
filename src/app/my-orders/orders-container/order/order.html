@@ -1,0 +1,25 @@
+<article class="order">
+  <div class="order-top">
+    <h3>{{ name() }}</h3>
+    <span [class]="'status ' + statusClass()">{{ status() }}</span>
+  </div>
+
+  <dl class="order-info">
+    <div>
+      <dt>Lokacija</dt>
+      <dd>{{ location() }}</dd>
+    </div>
+    <div>
+      <dt>Termin</dt>
+      <dd>{{ date() }}</dd>
+    </div>
+    <div>
+      <dt>Cena</dt>
+      <dd>{{ price() }}</dd>
+    </div>
+  </dl>
+
+  <div class="order-actions">
+    <ng-content />
+  </div>
+</article>

@@ -1,0 +1,31 @@
+.images {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.image {
+  position: relative;
+  height: 200px;
+  margin: 0;
+  border-radius: 18px;
+}
+
+.thermal {
+  background: linear-gradient(135deg, #1a0d40, #731473 55%, #d94d1a);
+}
+
+.normal {
+  background: linear-gradient(135deg, #8fae6b, #c9d9a8 60%, #e8e2c4);
+}
+
+figcaption {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}

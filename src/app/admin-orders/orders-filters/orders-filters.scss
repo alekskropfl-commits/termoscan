@@ -1,0 +1,44 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 12px 14px;
+  border: 1px solid #e6e3df;
+  border-radius: 12px;
+  background: #ffffff;
+  font: inherit;
+}
+
+.search:focus {
+  outline: none;
+  border-color: #e8590c;
+}
+
+.filter-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter {
+  padding: 10px 16px;
+  border: 1px solid #e6e3df;
+  border-radius: 999px;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter.selected {
+  border-color: #1c1c1e;
+  background: #1c1c1e;
+  color: #ffffff;
+}

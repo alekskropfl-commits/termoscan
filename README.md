@@ -40,7 +40,7 @@ Naročanje:
 
 Moja naročila:
 - seznam vseh naročil uporabnika
-- status vsakega naročila (oddano, potrjeno, v izvedbi, zaključeno)
+- status vsakega naročila (oddano, potrjeno, opravljeno)
 - poročilo opravljenega pregleda s termalnimi posnetki, ugotovitvami in podatki o letu
 
 Administracija:
@@ -64,3 +64,34 @@ Obiskovalec je nekdo, ki ni prijavljen. Lahko si ogleda domačo stran, seznam st
 Uporabnik je prijavljena stranka. Lahko naredi vse, kar lahko obiskovalec, poleg tega pa lahko odda naročilo, vidi seznam svojih naročil in njihov status ter odpre poročila o opravljenih pregledih. Vidi samo svoja naročila, ne pa naročil drugih uporabnikov. Iz računa se lahko odjavi.
 
 Administrator je zaposleni v podjetju. Ima dostop do posebnega dela aplikacije, kjer vidi vsa naročila vseh uporabnikov, nova naročila potrdi ali zavrne in ima pregled nad koledarjem pregledov. Ureja lahko tudi seznam storitev.
+
+## Dnevnik dela
+
+### 1. teden (4. 11. – 10. 11. 2026)
+
+Načrtovano: izbira ideje in imena, opis problema, namena in ciljne skupine, načrt funkcionalnosti, vlog in podatkov, osnutki zaslonov, hierarhija komponent, razdelitev dela po tednih in začetni Angular projekt.
+
+Narejeno: izbral sem idejo za aplikacijo TermoScan in napisal opis problema, ciljne skupine, funkcionalnosti in vlog. Narisal sem osnutke šestih zaslonov in jih izvozil v PDF. Hierarhijo komponent sem narisal na roko, tako da ima vsaka stran svojo mapo, podkomponente pa so v mapi nadrejene komponente. Ustvaril sem repozitorij na GitHubu in naloge razdelil po tednih.
+
+Težave: osnutkov nisem mogel narisati neposredno v Figmi, ker brezplačen račun tega ne dovoljuje, zato sem jih naredil drugače in izvozil v PDF. Hierarhijo komponent sem moral nekajkrat popraviti, preden je bila jasna.
+
+
+
+
+### 2. teden (11. 11. – 17. 11. 2026)
+
+Načrtovano: ustvariti komponente z Angular CLI, narediti glavo, navigacijo in nogo, komponente povezati s selektorji in pripraviti osnovne prikaze glavnih strani. 
+
+Narejeno:
+
+Projekt sem ustvaril z Angular CLI 20 in ga povezal z repozitorijem na GitHubu, tako da lahko delam na dveh računalnikih.
+
+Glava je sestavljena iz komponent `header`, `header-btn-container` in `header-btn`. Gumb v glavi prejme besedilo in povezavo prek `input()`, zato sem isto komponento uporabil za vse gumbe v navigaciji. Naredil sem tudi nogo in poti za strani domov, storitve, naročilo, moja naročila in poročilo.
+
+Domača stran ima uvodni del (`home-hero` z gumboma) in seznam storitev (`home-service-container`). Kartica storitve (`service-card`) prejme naslov, opis in ceno, zato sem jo uporabil na domači strani in na strani s storitvami. Na strani s storitvami je še okvir s kontaktom (`service-help`), ki ga uporabljam tudi na strani z naročili.
+
+Stran za naročilo sem naredil bolj, kot je bilo načrtovano za ta teden. Naročilo poteka v treh korakih (storitev, lokacija, termin), med katerimi se premikaš z gumboma Naprej in Nazaj. Na desni je zemljevid (knjižnica Leaflet), na katerem s kliki označiš območje pregleda. Aplikacija izračuna površino in ocenjeno ceno, zemljevid pa lahko preklopiš na satelitski posnetek. Podatke o naročilu hranim v skupni storitvi `BookingState`, ki jo uporabljajo vse komponente na tej strani. 
+
+Stran Moja naročila ima zavihka za aktivna in opravljena naročila. Komponenta `order` prikaže eno naročilo in njegov status. Statuse sem poenostavil na tri: oddano, potrjeno in opravljeno.
+
+Poročilo pregleda ima galerijo termalnih posnetkov, ugotovitve in podatke o letu. Gumb za prenos poročila odpre tiskanje, kjer se poročilo shrani kot PDF.

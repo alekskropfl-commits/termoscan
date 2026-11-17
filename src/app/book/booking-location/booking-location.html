@@ -1,0 +1,9 @@
+<div class="map">
+  <div #mapCanvas class="map-canvas"></div>
+
+  <span class="map-hint">Kliknite vogale območja na zemljevidu.</span>
+
+  <button type="button" class="map-clear" (click)="clear()">Počisti območje</button>
+
+  <app-location-zoom (zoomIn)="zoomIn()" (zoomOut)="zoomOut()" />
+</div>

@@ -1,0 +1,23 @@
+:host {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 100;
+
+}
+
+.zoom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid #e6e3df;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}

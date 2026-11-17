@@ -1,0 +1,119 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px;
+  border: 1px solid #e6e3df;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+/* izbira storitve */
+.option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #e6e3df;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: #e8590c;
+  background: #fff1e8;
+}
+
+.option input {
+  accent-color: #e8590c;
+}
+
+.option-title {
+  flex: 1;
+  font-weight: 600;
+}
+
+.option-price {
+  color: #e8590c;
+  font-weight: 600;
+}
+
+/* polja obrazca */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b6b70;
+}
+
+.field input,
+select,
+textarea {
+  padding: 12px 14px;
+  border: 1px solid #e6e3df;
+  border-radius: 12px;
+  background: #f7f5f2;
+  font: inherit;
+  color: #1c1c1e;
+}
+
+textarea {
+  resize: vertical;
+}
+
+.field input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: #e8590c;
+  background: #ffffff;
+}
+
+.hint {
+  margin: 0;
+  color: #6b6b70;
+}
+
+/* potrditev */
+.done p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.done-link {
+  align-self: flex-start;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #e8590c;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (max-width: 500px) {
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+}

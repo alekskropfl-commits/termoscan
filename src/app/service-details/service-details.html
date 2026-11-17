@@ -1,0 +1,14 @@
+<section>
+  <div class="title-row">
+    <div>
+      <h1>{{ service().name }}</h1>
+      <span class="price">{{ service().price }}</span>
+    </div>
+    <app-book-btn />
+  </div>
+
+  <div class="details">
+    <app-service-description [text]="service().description" />
+    <app-service-image-container />
+  </div>
+</section>

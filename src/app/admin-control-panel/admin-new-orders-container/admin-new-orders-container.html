@@ -1,0 +1,44 @@
+<section>
+  <h2>Nova naročila</h2>
+
+  <div class="orders">
+    <app-order
+      name="Pregled gozda pred lovom"
+      location="Lovišče Haloze, 18 ha"
+      date="21. 11. 2026, zvečer"
+      price="270 €"
+      [status]="order1()"
+      [hidden]="order1() === 'Zavrnjeno'">
+      <app-btn-container
+        [hidden]="order1() !== 'Oddano'"
+        (confirm)="order1.set('Potrjeno')"
+        (reject)="order1.set('Zavrnjeno')" />
+    </app-order>
+
+    <app-order
+      name="Pregled travnika pred košnjo"
+      location="Markovci, 6 ha"
+      date="23. 11. 2026, zjutraj"
+      price="60 €"
+      [status]="order2()"
+      [hidden]="order2() === 'Zavrnjeno'">
+      <app-btn-container
+        [hidden]="order2() !== 'Oddano'"
+        (confirm)="order2.set('Potrjeno')"
+        (reject)="order2.set('Zavrnjeno')" />
+    </app-order>
+
+    <app-order
+      name="Iskanje pobeglega konja"
+      location="Ormož, okolica"
+      date="18. 11. 2026, ponoči"
+      price="60 € / uro"
+      [status]="order3()"
+      [hidden]="order3() === 'Zavrnjeno'">
+      <app-btn-container
+        [hidden]="order3() !== 'Oddano'"
+        (confirm)="order3.set('Potrjeno')"
+        (reject)="order3.set('Zavrnjeno')" />
+    </app-order>
+  </div>
+</section>

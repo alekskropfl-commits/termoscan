@@ -1,0 +1,29 @@
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+}
+
+.stat {
+  padding: 20px;
+  border: 1px solid #e6e3df;
+  border-radius: 16px;
+  background: #ffffff;
+}
+
+.stat-label {
+  display: block;
+  font-size: 14px;
+  color: #6b6b70;
+}
+
+.stat-value {
+  display: block;
+  margin-top: 8px;
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.accent {
+  color: #e8590c;
+}

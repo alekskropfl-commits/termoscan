@@ -1,0 +1,42 @@
+h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 100px;
+  padding: 10px;
+  border: 1px solid #e6e3df;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.day-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #6b6b70;
+}
+
+.event {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f7efe8;
+  color: #9a5a2e;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .calendar {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,35 @@
+.card {
+  padding: 24px 28px;
+  border: 1px solid #e6e3df;
+  border-radius: 18px;
+  background: #ffffff;
+}
+
+h2 {
+  margin: 0 0 16px;
+  font-size: 20px;
+}
+
+dl {
+  margin: 0 0 24px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #e6e3df;
+}
+
+.row:last-child {
+  border-bottom: none;
+}
+
+dt {
+  color: #6b6b70;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+}

@@ -1,1 +1,52 @@
-<p>my-orders works!</p>
+<section>
+  <h1>Moja naročila</h1>
+
+  <app-orders-tab [active]="tab()" (tabChange)="tab.set($event)" />
+
+  <!-- aktivna naročila -->
+  <app-orders-container [hidden]="tab() !== 'active'">
+    <app-order
+      name="Iskanje pobeglega psa"
+      location="Ormož, okolica Litmerka"
+      date="17. 11. 2026, ponoči"
+      price="120 €"
+      status="V izvedbi" />
+
+    <app-order
+      name="Pregled gozda pred lovom"
+      location="Lovišče Haloze, 18 ha"
+      date="21. 11. 2026, zvečer"
+      price="270 €"
+      status="Potrjeno" />
+
+    <app-order
+      name="Pregled strehe in objekta"
+      location="Ptuj, Volkmerjeva 12"
+      date="28. 11. 2026, podnevi"
+      price="po dogovoru"
+      status="Oddano" />
+  </app-orders-container>
+
+  <!-- zaključena naročila -->
+  <app-orders-container [hidden]="tab() !== 'done'">
+    <app-order
+      name="Pregled travnika pred košnjo"
+      location="Ptuj, Rogoznica, 4,2 ha"
+      date="12. 5. 2026, zjutraj"
+      price="42 €"
+      status="Zaključeno">
+      <a class="report-link" routerLink="/porocilo">Poglej poročilo →</a>
+    </app-order>
+
+    <app-order
+      name="Pregled gozda pred lovom"
+      location="Lovišče Haloze, 12 ha"
+      date="3. 10. 2026, zvečer"
+      price="180 €"
+      status="Zaključeno">
+      <a class="report-link" routerLink="/porocilo">Poglej poročilo →</a>
+    </app-order>
+  </app-orders-container>
+
+  <app-service-help />
+</section>

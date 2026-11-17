@@ -1,0 +1,44 @@
+.map {
+  position: relative;
+  min-height: 420px;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #e6e3df;
+}
+
+.map-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.map-hint {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.map-clear {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 1000;
+  padding: 10px 14px;
+  border: 1px solid #e6e3df;
+  border-radius: 10px;
+  background: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-clear:hover {
+  border-color: #e8590c;
+  color: #e8590c;
+}

@@ -1,0 +1,31 @@
+.btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.btn {
+  padding: 14px;
+  border-radius: 12px;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.primary {
+  border: none;
+  background: #e8590c;
+  color: #ffffff;
+}
+
+.primary:hover {
+  background: #c94c0a;
+}
+
+.secondary {
+  border: 1px solid #e6e3df;
+  background: #ffffff;
+  color: #1c1c1e;
+}

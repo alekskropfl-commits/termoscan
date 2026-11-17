@@ -1,0 +1,19 @@
+h1 {
+  font-size: 36px;
+  margin: 0 0 24px;
+}
+
+.report-link {
+  color: #e8590c;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.report-link:hover {
+  text-decoration: underline;
+}
+
+app-service-help {
+  display: block;
+  margin-top: 32px;
+}

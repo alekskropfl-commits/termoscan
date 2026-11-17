@@ -1,0 +1,13 @@
+<div class="btns">
+  <button type="button" class="btn secondary"
+          (click)="booking.prev()"
+          [disabled]="booking.step() === 1">
+    Nazaj
+  </button>
+
+  <button type="button" class="btn primary"
+        (click)="booking.next()"
+        [disabled]="booking.step() === 1 && booking.service() === ''">
+  {{ booking.step() === 3 ? 'Oddaj naročilo' : 'Naprej' }}
+</button>
+</div>

@@ -1,0 +1,23 @@
+<div class="filters">
+  <input #searchInput class="search" type="text"
+         placeholder="Išči po storitvi ..."
+         (input)="searchChange.emit(searchInput.value)" />
+
+  <div class="filter-btns">
+    <button type="button" class="filter"
+            [class.selected]="active() === 'Vsa'"
+            (click)="filterChange.emit('Vsa')">Vsa</button>
+
+    <button type="button" class="filter"
+            [class.selected]="active() === 'Oddano'"
+            (click)="filterChange.emit('Oddano')">Oddano</button>
+
+    <button type="button" class="filter"
+            [class.selected]="active() === 'Potrjeno'"
+            (click)="filterChange.emit('Potrjeno')">Potrjeno</button>
+
+    <button type="button" class="filter"
+            [class.selected]="active() === 'Opravljeno'"
+            (click)="filterChange.emit('Opravljeno')">Opravljeno</button>
+  </div>
+</div>

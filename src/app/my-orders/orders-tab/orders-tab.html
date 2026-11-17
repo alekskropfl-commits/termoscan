@@ -1,0 +1,13 @@
+<div class="tabs">
+  <button type="button" class="tab"
+          [class.selected]="active() === 'active'"
+          (click)="tabChange.emit('active')">
+    Aktivna (3)
+  </button>
+
+  <button type="button" class="tab"
+          [class.selected]="active() === 'done'"
+          (click)="tabChange.emit('done')">
+    Zaključena (2)
+  </button>
+</div>
