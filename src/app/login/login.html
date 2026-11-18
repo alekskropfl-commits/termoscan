@@ -1,0 +1,28 @@
+<section class="auth">
+  <div class="auth-card">
+    <h1>Prijava</h1>
+    <p class="auth-intro">
+      Prijavite se, da lahko oddate naročilo in spremljate svoja naročila.
+    </p>
+
+    <form class="auth-form">
+      <app-form-field inputId="email" label="E-pošta" type="email" placeholder="ime@primer.si" />
+      <app-form-field inputId="password" label="Geslo" type="password" placeholder="Vaše geslo" />
+
+      <div class="auth-row">
+        <label class="auth-check">
+          <input type="checkbox" />
+          Zapomni si me
+        </label>
+        <button type="button" class="auth-link">Pozabljeno geslo?</button>
+      </div>
+
+      <button type="button" class="auth-btn">Prijava</button>
+    </form>
+
+    <p class="auth-switch">
+      Še nimate računa?
+      <a class="auth-link" routerLink="/registracija">Registrirajte se</a>
+    </p>
+  </div>
+</section>

@@ -9,6 +9,7 @@ import { BookingState } from '../booking-state';
   templateUrl: './booking-location.html',
   styleUrl: './booking-location.scss',
 })
+
 export class BookingLocation implements OnDestroy {
   booking = inject(BookingState);
   mapCanvas = viewChild.required<ElementRef<HTMLDivElement>>('mapCanvas');

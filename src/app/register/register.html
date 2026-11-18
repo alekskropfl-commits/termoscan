@@ -1,0 +1,32 @@
+<section class="auth">
+  <div class="auth-card">
+    <h1>Registracija</h1>
+    <p class="auth-intro">
+      Ustvarite račun in naročite termalni pregled v nekaj minutah.
+    </p>
+
+    <form class="auth-form">
+      <div class="name-row">
+        <app-form-field inputId="first-name" label="Ime" placeholder="Janez" />
+        <app-form-field inputId="last-name" label="Priimek" placeholder="Novak" />
+      </div>
+
+      <app-form-field inputId="reg-email" label="E-pošta" type="email" placeholder="ime@primer.si" />
+      <app-form-field inputId="phone" label="Telefon" type="tel" placeholder="041 123 456" />
+      <app-form-field inputId="reg-password" label="Geslo" type="password" placeholder="Najmanj 8 znakov" />
+      <app-form-field inputId="reg-password-2" label="Ponovite geslo" type="password" placeholder="Ponovite geslo" />
+
+      <label class="auth-check">
+        <input type="checkbox" />
+        Strinjam se s pogoji uporabe
+      </label>
+
+      <button type="button" class="auth-btn">Ustvari račun</button>
+    </form>
+
+    <p class="auth-switch">
+      Že imate račun?
+      <a class="auth-link" routerLink="/prijava">Prijavite se</a>
+    </p>
+  </div>
+</section>

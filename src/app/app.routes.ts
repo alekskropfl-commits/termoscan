@@ -7,6 +7,8 @@ import { OrderReport } from './order-report/order-report';
 import { AdminControlPanel } from './admin-control-panel/admin-control-panel';
 import { AdminOrders } from './admin-orders/admin-orders';
 import { ServiceDetails } from './service-details/service-details';
+import { Login } from './login/login';
+import { Register } from './register/register';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -17,4 +19,6 @@ export const routes: Routes = [
   { path: 'admin', component: AdminControlPanel },
   { path: 'admin/narocila', component: AdminOrders },
   { path: 'storitve/:id', component: ServiceDetails },
+  { path: 'prijava', component: Login },
+  { path: 'registracija', component: Register }
 ];
