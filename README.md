@@ -95,3 +95,21 @@ Stran za naročilo sem naredil bolj, kot je bilo načrtovano za ta teden. Naroč
 Stran Moja naročila ima zavihka za aktivna in opravljena naročila. Komponenta `order` prikaže eno naročilo in njegov status. Statuse sem poenostavil na tri: oddano, potrjeno in opravljeno.
 
 Poročilo pregleda ima galerijo termalnih posnetkov, ugotovitve in podatke o letu. Gumb za prenos poročila odpre tiskanje, kjer se poročilo shrani kot PDF.
+
+### 3. teden (18. 11. – 24. 11. 2026)
+
+Načrtovano: obrazca za prijavo in registracijo, strani O nas in Kontakt, enotne barve in pisave ter prikaz na različnih velikostih zaslona.
+
+Narejeno:
+
+Naredil sem obrazca za prijavo in registracijo. Ker se oznaka in vnosno polje ponavljata, sem iz njiju naredil skupno komponento `form-field`, ki prejme oznako, vrsto polja in namig. Uporabljam jo v prijavi, registraciji in na strani Kontakt. Slog, ki je enak za prijavo in registracijo, sem dal v `styles.scss`, da ga ne pišem dvakrat. Obrazca sta zaenkrat samo vizualna, prava prijava bo narejena z zalednim delom.
+
+Dodal sem strani O nas in Kontakt. Do njiju prideš s povezavami v nogi, ker v glavi ni več prostora. Na strani Kontakt so kontaktni podatki in obrazec za sporočilo.
+
+Uredil sem prikaz na različnih zaslonih. Na telefonu se gumbi v glavi skrijejo za gumb ☰, ki odpre meni. Naslovi se zmanjšajo s `clamp()`, robovi strani so manjši, mreže pa se postavijo v en stolpec. Na širokem monitorju je vsebina široka največ 1280 px in postavljena na sredino, da se strani ne raztegnejo čez cel zaslon.
+
+Nadgradil sem tudi zemljevid pri naročilu. Zemljevid je na računalniku večji in ima celozaslonski način. Točke območja je mogoče premikati z vlečenjem, posamezno točko izbrisati z desnim klikom ali z gumbom Razveljavi zadnjo. Na satelitski posnetek lahko vklopim ceste ter meje in imena krajev, kot dodatno podlago pa sem dodal topografsko karto.
+
+Težave: na registraciji je polje Priimek segalo čez okvir, ker ima vnosno polje v brskalniku privzeto najmanjšo širino. Popravil sem ga z `width: 100%` in `min-width: 0`. Na širokem monitorju so bile vse strani raztegnjene, kar sem rešil z največjo širino vsebine. Točke na zemljevidu najprej niso dobile mojega sloga, ker jih ustvari Leaflet in ne Angular, zato slogi komponente zanje ne veljajo. Slog sem moral prestaviti v `styles.scss`. 
+
+Naprej: v 4. tednu bom odpravil podvajanje kode (oznaka statusa, seznam naročil, postavitev administracije), dodal stran za upravljanje storitev in v README dopisal seznam in opis komponent.
