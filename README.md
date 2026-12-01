@@ -135,3 +135,6 @@ Barvno shemo sem preveril v vseh datotekah in odstranil barve, ki niso bile v nj
 ## Angular komponente
 
 Aplikacija ima 46 lastnih komponent. Komponente, ki jih uporablja več strani `form-field`, `status-badge`, `admin-layout`
+
+
+
