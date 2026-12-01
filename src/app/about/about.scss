@@ -1,0 +1,60 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.about-intro {
+  max-width: 720px;
+}
+
+h1 {
+  font-size: clamp(28px, 6vw, 36px);
+  margin: 0 0 12px;
+}
+
+.about-intro p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #6b6b70;
+}
+
+.about-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.about-box h3 {
+  margin: 0 0 8px;
+  color: #e8590c;
+}
+
+.about-box p {
+  margin: 0;
+  color: #6b6b70;
+  line-height: 1.5;
+}
+
+.about-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 24px;
+  padding: 28px;
+  border-radius: 16px;
+  background: #fff1e8;
+  text-align: center;
+}
+
+.number {
+  display: block;
+  font-size: clamp(28px, 6vw, 36px);
+  font-weight: 700;
+  color: #e8590c;
+}
+
+.number-label {
+  color: #6b6b70;
+}

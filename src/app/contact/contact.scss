@@ -1,0 +1,107 @@
+h1 {
+  font-size: clamp(28px, 6vw, 36px);
+  margin: 0 0 8px;
+}
+
+.intro {
+  margin: 0 0 28px;
+  color: #6b6b70;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 24px;
+  align-items: start;
+}
+
+
+.contact-form {
+  padding: 28px;
+}
+
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e6e3df;
+}
+
+.info-row:last-child {
+  border-bottom: none;
+}
+
+.info-label {
+  font-size: 14px;
+  color: #6b6b70;
+}
+
+.info-value {
+  font-weight: 600;
+  color: #1c1c1e;
+  text-decoration: none;
+}
+
+a.info-value:hover {
+  color: #e8590c;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b6b70;
+}
+
+textarea {
+  padding: 12px 14px;
+  border: 1px solid #e6e3df;
+  border-radius: 12px;
+  background: #f7f5f2;
+  font: inherit;
+  resize: vertical;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #e8590c;
+  background: #ffffff;
+}
+
+.send-btn {
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: #e8590c;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background: #c94c0a;
+}
+
+@media (max-width: 800px) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+}

@@ -71,3 +71,9 @@
 .thumb.selected {
   border-color: #e8590c;
 }
+
+@media (max-width: 600px) {
+  .main {
+    height: 240px;
+  }
+}

@@ -1,9 +1,17 @@
-<div class="map">
+<div #mapWrapper class="map">
   <div #mapCanvas class="map-canvas"></div>
 
-  <span class="map-hint">Kliknite vogale območja na zemljevidu.</span>
+  <span class="map-hint">
+    Klik doda točko. Točko premaknete z vlečenjem, z desnim klikom jo izbrišete.
+  </span>
 
-  <button type="button" class="map-clear" (click)="clear()">Počisti območje</button>
+  <div class="map-actions">
+    <button type="button" class="map-btn" (click)="undo()">Razveljavi zadnjo</button>
+    <button type="button" class="map-btn" (click)="clear()">Počisti območje</button>
+  </div>
 
-  <app-location-zoom (zoomIn)="zoomIn()" (zoomOut)="zoomOut()" />
+  <app-location-zoom
+    (zoomIn)="zoomIn()"
+    (zoomOut)="zoomOut()"
+    (fullscreen)="toggleFullscreen()" />
 </div>

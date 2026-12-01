@@ -1,5 +1,5 @@
 h1 {
-  font-size: 36px;
+  font-size: clamp(28px, 6vw, 36px);
   margin: 0 0 8px;
 }
 

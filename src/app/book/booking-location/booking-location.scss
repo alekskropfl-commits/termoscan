@@ -1,6 +1,6 @@
 .map {
   position: relative;
-  min-height: 420px;
+  min-height: max(420px, 65vh);
   height: 100%;
   border-radius: 18px;
   overflow: hidden;
@@ -19,16 +19,22 @@
   z-index: 1000;
   padding: 10px 14px;
   border-radius: 10px;
-  background: #ffffff;
+  background: #ffffff ;
   font-size: 14px;
   font-weight: 500;
 }
 
-.map-clear {
+.map-actions {
   position: absolute;
   bottom: 16px;
   left: 16px;
   z-index: 1000;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-btn {
   padding: 10px 14px;
   border: 1px solid #e6e3df;
   border-radius: 10px;
@@ -38,7 +44,13 @@
   cursor: pointer;
 }
 
-.map-clear:hover {
+.map-btn:hover {
   border-color: #e8590c;
   color: #e8590c;
+}
+
+@media (max-width: 600px) {
+  .map {
+    min-height: 320px;
+  }
 }

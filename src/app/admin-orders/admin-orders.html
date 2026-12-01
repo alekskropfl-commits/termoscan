@@ -1,15 +1,12 @@
-<div class="admin">
-  <app-admin-side-panel />
+<app-admin-layout>
+  <h1>Vsa naročila</h1>
 
-  <div class="admin-content">
-    <h1>Vsa naročila</h1>
+  <app-orders-filters
+    [active]="filter()"
+    (filterChange)="filter.set($event)"
+    (searchChange)="search.set($event)" />
 
-    <app-orders-filters
-      [active]="filter()"
-      (filterChange)="filter.set($event)"
-      (searchChange)="search.set($event)" />
-
-    <app-order-container>
+    <app-orders-container>
       <app-order
         name="Pregled gozda pred lovom"
         location="Lovišče Haloze, 18 ha"
@@ -57,6 +54,5 @@
         price="180 €"
         status="Opravljeno"
         [hidden]="isHidden('Pregled gozda pred lovom', 'Opravljeno')" />
-    </app-order-container>
-  </div>
-</div>
+    </app-orders-container>
+</app-admin-layout>

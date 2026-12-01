@@ -1,6 +1,13 @@
-
-
 <header class="header">
-  <span class="logo">TermoScan</span>
-  <app-header-btn-container />
+  <a class="logo" routerLink="/">TermoScan</a>
+
+  <button type="button" class="menu-btn"
+          (click)="menuOpen.set(!menuOpen())"
+          aria-label="Odpri meni">
+    ☰
+  </button>
+
+  <app-header-btn-container
+    [class.open]="menuOpen()"
+    (click)="menuOpen.set(false)" />
 </header>

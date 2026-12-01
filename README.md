@@ -95,3 +95,43 @@ Stran za naročilo sem naredil bolj, kot je bilo načrtovano za ta teden. Naroč
 Stran Moja naročila ima zavihka za aktivna in opravljena naročila. Komponenta `order` prikaže eno naročilo in njegov status. Statuse sem poenostavil na tri: oddano, potrjeno in opravljeno.
 
 Poročilo pregleda ima galerijo termalnih posnetkov, ugotovitve in podatke o letu. Gumb za prenos poročila odpre tiskanje, kjer se poročilo shrani kot PDF.
+
+### 3. teden (18. 11. – 24. 11. 2026)
+
+Načrtovano: obrazca za prijavo in registracijo, strani O nas in Kontakt, enotne barve in pisave ter prikaz na različnih velikostih zaslona.
+
+Narejeno:
+
+Naredil sem obrazca za prijavo in registracijo. Ker se oznaka in vnosno polje ponavljata, sem iz njiju naredil skupno komponento `form-field`, ki prejme oznako, vrsto polja in namig. Uporabljam jo v prijavi, registraciji in na strani Kontakt. Slog, ki je enak za prijavo in registracijo, sem dal v `styles.scss`, da ga ne pišem dvakrat. Obrazca sta zaenkrat samo vizualna.
+
+Dodal sem strani O nas in Kontakt. Do njiju prideš s povezavami v nogi. Na strani Kontakt so kontaktni podatki in obrazec za sporočilo.
+
+Določil sem barvno shemo in preveril vse datoteke SCSS, da ne uporabljajo drugih barv. Pisava je nastavljena samo enkrat v `styles.scss`. Barvno shemo sem opisal v README.
+
+Uredil sem prikaz na različnih zaslonih. Na telefonu se gumbi v glavi skrijejo za gumb, ki odpre meni. Naslovi se zmanjšajo s `clamp()`, robovi strani so manjši, mreže pa se postavijo v en stolpec. Na širokem monitorju je vsebina široka največ 1280 px in postavljena na sredino, da se strani ne raztegnejo čez cel zaslon.
+
+Nadgradil sem tudi zemljevid pri naročilu, kar ni bilo v načrtu. Zemljevid je na računalniku večji in ima celozaslonski način. Točke območja je mogoče premikati z vlečenjem, posamezno točko izbrisati z desnim klikom ali z gumbom Razveljavi zadnjo. Na satelitski posnetek lahko vklopim ceste ter meje in imena krajev, kot dodatno podlago pa sem dodal topografsko karto z imeni vrhov.
+
+Težave: na registraciji je polje Priimek segalo čez okvir, ker ima vnosno polje v brskalniku privzeto najmanjšo širino. Popravil sem ga z `width: 100%` in `min-width: 0`. Na širokem monitorju so bile vse strani raztegnjene, kar sem rešil z največjo širino vsebine. Točke na zemljevidu najprej niso dobile mojega sloga, ker jih ustvari Leaflet in ne Angular, zato slogi komponente zanje ne veljajo. Slog sem moral prestaviti v `styles.scss`. 
+
+### 4. teden (25. 11. – 1. 12. 2026)
+
+Načrtovano: pregledati strukturo komponent, odpraviti podvajanje HTML in CSS kode, izdelati dodatne skupne komponente, izboljšati odzivnost.
+
+Narejeno:
+
+Oznako statusa naročila, ki je bila napisana v `order` in v `order-report`, sem prestavil v novo komponento `status-badge`.
+
+Komponenti `orders-container` in `order-container` sta bili enaki, zato sem obdržal samo prvo in jo uporabil v Mojih naročilih in v administraciji.
+
+Iz postavitve administracije (stranski meni levo, vsebina desno) sem naredil komponento `admin-layout`. Vanjo stran administracije napiše samo svojo vsebino, postavitev pa je zapisana enkrat.
+
+Bel okvir z robom in zaobljenimi vogali se je ponavljal v več kot desetih komponentah. Naredil sem skupni razred `.card` v `styles.scss` in ga dodal vsem okvirjem. Pri tem sem poenotil zaobljenost vogalov.
+
+Barvno shemo sem preveril v vseh datotekah in odstranil barve, ki niso bile v njej, ter ostanek statusa V izvedbi. Navpični drsnik sem naredil tanjši in v barvah aplikacije.
+
+
+
+## Angular komponente
+
+Aplikacija ima 46 lastnih komponent. Komponente, ki jih uporablja več strani `form-field`, `status-badge`, `admin-layout`

@@ -1,0 +1,33 @@
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.submitted {
+  background: #f1f0ee;
+  color: #6b6b70;
+}
+
+.confirmed {
+  background: #f7efe8;
+  color: #9a5a2e;
+}
+
+.finished {
+  background: #eef2ee;
+  color: #4d6b55;
+}

@@ -9,6 +9,8 @@ import { AdminOrders } from './admin-orders/admin-orders';
 import { ServiceDetails } from './service-details/service-details';
 import { Login } from './login/login';
 import { Register } from './register/register';
+import { About } from './about/about';
+import { Contact } from './contact/contact';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -20,5 +22,7 @@ export const routes: Routes = [
   { path: 'admin/narocila', component: AdminOrders },
   { path: 'storitve/:id', component: ServiceDetails },
   { path: 'prijava', component: Login },
-  { path: 'registracija', component: Register }
+  { path: 'registracija', component: Register },
+  { path: 'o-nas', component: About },
+{ path: 'kontakt', component: Contact },
 ];

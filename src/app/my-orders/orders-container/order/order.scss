@@ -1,11 +1,7 @@
 .order {
   display: flex;
-  flex-direction: column;
   gap: 14px;
   padding: 20px 24px;
-  border: 1px solid #e6e3df;
-  border-radius: 16px;
-  background: #ffffff;
 }
 
 .order-top {
@@ -20,11 +16,6 @@ h3 {
   font-size: 18px;
 }
 
-
-.progress {
-  background: #dcebff;
-  color: #1d4e9e;
-}
 
 .status {
   display: inline-flex;

@@ -33,3 +33,16 @@
   color: #e8590c;
   font-weight: 600;
 }
+
+@media (max-width: 900px) {
+  .side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .side-title {
+    width: 100%;
+    margin-bottom: 0;
+  }
+}

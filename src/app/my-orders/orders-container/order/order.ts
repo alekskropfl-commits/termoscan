@@ -1,8 +1,9 @@
 import { Component, computed, input } from '@angular/core';
+import { StatusBadge } from '../../../status-badge/status-badge';
 
 @Component({
   selector: 'app-order',
-  imports: [],
+  imports: [StatusBadge],
   templateUrl: './order.html',
   styleUrl: './order.scss',
 })
@@ -13,13 +14,4 @@ export class Order {
   price = input('');
   status = input('Oddano');
 
- statusClass = computed(() => {
-  if (this.status() === 'Potrjeno') {
-    return 'confirmed';
-  }
-  if (this.status() === 'Opravljeno') {
-    return 'finished';
-  }
-  return 'submitted';
-});
 }
