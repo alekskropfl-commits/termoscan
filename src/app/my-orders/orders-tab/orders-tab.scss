@@ -1,27 +1,11 @@
-.tabs {
-  display: flex;
-  gap: 4px;
-  max-width: 420px;
-  padding: 4px;
-  border-radius: 12px;
-  background: #e6e3df;
-}
+@use '@angular/material' as mat;
 
-.tab {
-  flex: 1;
-  padding: 10px;
-  border: none;
-  border-radius: 9px;
-  background: none;
-  font: inherit;
-  font-weight: 500;
-  color: #6b6b70;
-  cursor: pointer;
-}
-
-.tab.selected {
-  background: #ffffff;
-  color: #1c1c1e;
-  font-weight: 600;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+:host {
+  @include mat.button-toggle-overrides((
+    shape: 12px,
+    selected-state-background-color: #fff1e8,
+    selected-state-text-color: #e8590c,
+    text-color: #6b6b70,
+    divider-color: #e6e3df,
+  ));
 }

@@ -1,5 +1,11 @@
 <div class="zoom">
-  <button type="button" (click)="zoomIn.emit()" title="Povečaj">+</button>
-  <button type="button" (click)="zoomOut.emit()" title="Pomanjšaj">−</button>
-  <button type="button" (click)="fullscreen.emit()" title="Celozaslonski način">⛶</button>
+  <button type="button" (click)="zoomIn.emit()" title="Povečaj">
+    <fa-icon [icon]="faPlus" />
+  </button>
+  <button type="button" (click)="zoomOut.emit()" title="Pomanjšaj">
+    <fa-icon [icon]="faMinus" />
+  </button>
+  <button type="button" (click)="fullscreen.emit()" title="Celozaslonski način">
+    <fa-icon [icon]="faExpand" />
+  </button>
 </div>

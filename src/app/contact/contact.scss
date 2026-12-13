@@ -91,14 +91,10 @@ textarea:focus {
   border-radius: 12px;
   background: #e8590c;
   color: #ffffff;
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
+  
 }
 
-.send-btn:hover {
-  background: #c94c0a;
-}
+
 
 @media (max-width: 800px) {
   .contact {

@@ -1,8 +1,10 @@
 import { Component, input } from '@angular/core';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 
 @Component({
   selector: 'app-form-field',
-  imports: [],
+  imports: [MatInputModule, MatFormFieldModule],
   templateUrl: './form-field.html',
   styleUrl: './form-field.scss',
 })

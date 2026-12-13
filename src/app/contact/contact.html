@@ -5,19 +5,19 @@
   <div class="contact">
     <div class="contact-info" class="card">
       <div class="info-row">
-        <span class="info-label">Telefon</span>
+        <span class="info-label"> <fa-icon [icon] = "faPhone" /> Telefon</span>
         <a class="info-value" href="tel:041123456">041 123 456</a>
       </div>
       <div class="info-row">
-        <span class="info-label">E-pošta</span>
+        <span class="info-label"><fa-icon [icon] = "faEnvelope" />E-pošta</span>
         <a class="info-value" href="mailto:info@termoscan.si">info@termoscan.si</a>
       </div>
       <div class="info-row">
-        <span class="info-label">Naslov</span>
+        <span class="info-label"><fa-icon [icon] = "faLocationDot" />Naslov</span>
         <span class="info-value">Ormoška cesta 15, 2250 Ptuj</span>
       </div>
       <div class="info-row">
-        <span class="info-label">Delovni čas</span>
+        <span class="info-label"><fa-icon [icon] = "faClock" />Delovni čas</span>
         <span class="info-value">vsak dan od 7. do 20. ure</span>
       </div>
     </div>
@@ -32,7 +32,7 @@
         <textarea id="message" rows="5" placeholder="Kaj vas zanima?"></textarea>
       </div>
 
-      <button type="button" class="send-btn">Pošlji</button>
+      <button mat-flat-button type="button" class="send-btn">Pošlji</button>
     </form>
   </div>
 </section>

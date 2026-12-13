@@ -65,6 +65,45 @@ Uporabnik je prijavljena stranka. Lahko naredi vse, kar lahko obiskovalec, poleg
 
 Administrator je zaposleni v podjetju. Ima dostop do posebnega dela aplikacije, kjer vidi vsa naročila vseh uporabnikov, nova naročila potrdi ali zavrne in ima pregled nad koledarjem pregledov. Ureja lahko tudi seznam storitev.
 
+## Podatkovni model
+
+Podatkov aplikacija zaenkrat ne shranjuje, ker zalednega dela še ni. Načrtovana baza bo imela pet glavnih tabel.
+
+Uporabnik: ime, priimek, e-pošta, geslo (shranjeno šifrirano), telefon in vloga (uporabnik ali administrator).
+
+Storitev: naziv, opis, vrsta (košnja, lov, živali, objekti), cena na hektar in slike.
+
+Naročilo: kateri uporabnik ga je oddal, katera storitev je izbrana, točke označenega območja na zemljevidu, površina, ocenjena cena, želeni termin, opomba, datum oddaje in status (oddano, potrjeno, opravljeno).
+
+Poročilo: h kateremu naročilu spada, datum in čas leta, ugotovitve ter podatki o letu (trajanje, višina leta, pregledana površina).
+
+Posnetek: h kateremu poročilu spada, slika in kratek opis.
+
+Povezave: en uporabnik ima lahko več naročil, ena storitev je lahko v več naročilih, vsako opravljeno naročilo ima eno poročilo, eno poročilo pa ima več posnetkov.
+
+
+## Uporabljene tehnologije in knjižnice
+
+- Angular 21 (TypeScript, HTML, SCSS)
+- Angular Material: vnosna polja, gumbi in preklopni gumbi
+- Font Awesome (`@fortawesome/angular-fontawesome`): ikone, uvožene v TypeScript
+- Leaflet: zemljevid za označevanje območja pri naročilu
+- Git in GitHub za shranjevanje kode
+- Trello za načrtovanje in spremljanje nalog
+
+
+## Namestitev in zagon
+
+Na računalniku morata biti nameščena Node.js in Angular CLI.
+
+```
+git clone https://github.com/alekskropfl-commits/termoscan.git
+cd termoscan
+npm install
+ng serve
+```
+
+
 ## Dnevnik dela
 
 ### 1. teden (4. 11. – 10. 11. 2026)
@@ -75,6 +114,7 @@ Narejeno: izbral sem idejo za aplikacijo TermoScan in napisal opis problema, cil
 
 Težave: osnutkov nisem mogel narisati neposredno v Figmi, ker brezplačen račun tega ne dovoljuje, zato sem jih naredil drugače in izvozil v PDF. Hierarhijo komponent sem moral nekajkrat popraviti, preden je bila jasna.
 
+Kaj sledi: ustvariti komponente z Angular CLI ter narediti glavo, nogo in osnovne prikaze strani.
 
 
 
@@ -96,6 +136,10 @@ Stran Moja naročila ima zavihka za aktivna in opravljena naročila. Komponenta 
 
 Poročilo pregleda ima galerijo termalnih posnetkov, ugotovitve in podatke o letu. Gumb za prenos poročila odpre tiskanje, kjer se poročilo shrani kot PDF.
 
+Težave: npm se v PowerShellu ni zagnal zaradi nastavitev za skripte, zato sem moral spremeniti pravila izvajanja. Git na računalniku ni bil nameščen, kasneje pa push ni uspel, ker sem na drugem računalniku naredil spremembe, ki jih še nisem imel, zato sem moral najprej narediti pull. Leaflet sem najprej namestil v napačno mapo, zato se slog zemljevida ni naložil.
+Kaj sledi: obrazca za prijavo in registracijo, strani O nas in Kontakt, barvna shema in prikaz na telefonu.
+
+
 ### 3. teden (18. 11. – 24. 11. 2026)
 
 Načrtovano: obrazca za prijavo in registracijo, strani O nas in Kontakt, enotne barve in pisave ter prikaz na različnih velikostih zaslona.
@@ -114,6 +158,8 @@ Nadgradil sem tudi zemljevid pri naročilu, kar ni bilo v načrtu. Zemljevid je 
 
 Težave: na registraciji je polje Priimek segalo čez okvir, ker ima vnosno polje v brskalniku privzeto najmanjšo širino. Popravil sem ga z `width: 100%` in `min-width: 0`. Na širokem monitorju so bile vse strani raztegnjene, kar sem rešil z največjo širino vsebine. Točke na zemljevidu najprej niso dobile mojega sloga, ker jih ustvari Leaflet in ne Angular, zato slogi komponente zanje ne veljajo. Slog sem moral prestaviti v `styles.scss`. 
 
+Kaj sledi: odpraviti podvajanje kode in narediti skupne komponente.
+
 ### 4. teden (25. 11. – 1. 12. 2026)
 
 Načrtovano: pregledati strukturo komponent, odpraviti podvajanje HTML in CSS kode, izdelati dodatne skupne komponente, izboljšati odzivnost.
@@ -130,11 +176,77 @@ Bel okvir z robom in zaobljenimi vogali se je ponavljal v več kot desetih kompo
 
 Barvno shemo sem preveril v vseh datotekah in odstranil barve, ki niso bile v njej, ter ostanek statusa V izvedbi. Navpični drsnik sem naredil tanjši in v barvah aplikacije.
 
-
+Težave: ko sem odstranil `order-container`, sem moral popraviti uvoze in selektorje na vseh straneh, ki so ga uporabljale. Pri uvedbi razreda `.card` sem moral iz posameznih komponent odstraniti stare sloge za okvir, da se niso prekrivali.
+Kaj sledi: dodati Angular Material in ikone Font Awesome.
 
 ## Angular komponente
 
-Aplikacija ima 46 lastnih komponent. Komponente, ki jih uporablja več strani `form-field`, `status-badge`, `admin-layout`
+Aplikacija ima 46 lastnih komponent. Vsaka stran ima svojo mapo.
+
+Glava (`header`) ima gumbe za navigacijo (`header-btn-container`, `header-btn`). Gumb prejme besedilo in povezavo, zato je ena komponenta uporabljena za vse gumbe. Noga (`footer`) ima povezave na O nas in Kontakt.
+
+Domača stran (`home`) je sestavljena iz uvodnega dela z gumboma (`home-hero`, `hero-btn-container`, `hero-btn`) in seznama storitev (`home-service-container`).
+
+Stran s storitvami (`service`) prikaže vse storitve s kartico `service-card` in okvir s kontaktom (`service-help`). Podrobnosti storitve (`service-details`) se odprejo na poti `storitve/:id` in prikažejo opis, slike ter gumb za naročilo glede na izbrano storitev.
+
+Naročilo pregleda (`book`) ima prikaz korakov (`booking-steps`, `booking-step`), opis trenutnega koraka (`booking-description`), povzetek s ceno (`booking-sum`), gumba Naprej in Nazaj (`booking-btn-container`) ter zemljevid (`booking-location`) z gumbi za približanje (`location-zoom`). Podatke o naročilu si delijo prek storitve `BookingState`.
+
+Moja naročila (`my-orders`) imajo zavihka (`orders-tab`) in seznam naročil (`orders-container`, `order`). Poročilo (`order-report`) ima galerijo posnetkov (`report-galery`), ugotovitve (`report-data`) in podatke o letu (`flight-data`).
+
+Prijava, registracija, Kontakt in O nas so samostojne strani (`login`, `register`, `contact`, `about`).
+
+Administracija ima skupno postavitev s stranskim menijem (`admin-layout`, `admin-side-panel`). Nadzorna plošča (`admin-control-panel`) prikazuje hitre podatke (`admin-fast-info`), nova naročila (`admin-new-orders-container`) in koledar (`admin-calendar`). Stran z vsemi naročili (`admin-orders`) ima filtre in iskanje (`orders-filters`).
+
+Komponente, ki jih uporablja več strani:
+- `form-field`: vnosno polje z oznako, v prijavi, registraciji in Kontaktu
+- `status-badge`: oznaka statusa, v naročilu in poročilu
+- `service-card`: kartica storitve, na domači strani in strani s storitvami
+- `orders-container` in `order`: seznam naročil, v Mojih naročilih in administraciji
+- `service-help`: okvir s kontaktom, na strani s storitvami in v Mojih naročilih
 
 
+### 5. teden (2. 12. – 8. 12. 2026)
 
+Načrtovano: dodati Angular Material in uporabiti vsaj štiri njegove komponente ter dodati ikone Font Awesome.
+
+Narejeno:
+
+Angular Material sem namestil z ukazom `ng add @angular/material`. V `styles.scss` sem privzeto modro barvo zamenjal z oranžno iz barvne sheme, da se Material ujema s preostalo aplikacijo.
+
+Skupno komponento `form-field` sem predelal tako, da uporablja `MatFormField` in `MatInput`. Ker to komponento uporabljajo prijava, registracija in Kontakt, so se polja spremenila v vseh treh obrazcih hkrati. Oznaka je zdaj v okvirju polja in se ob kliku premakne nad polje.
+
+Zavihka Aktivna in Opravljena v Mojih naročilih (`orders-tab`) sem naredil z `MatButtonToggle`.
+
+Gumbe pri prijavi, registraciji, kontaktu in naročilu sem zamenjal z gumbi iz Materiala (`MatButton`). Pri naročilu je gumb Nazaj obrobljen, gumb Naprej pa poln in onemogočen, dokler trenutni korak ni izpolnjen. Višino, zaobljenost in barve gumbov sem nastavil v `styles.scss`, da so enaki povsod.
+
+Ikon Font Awesome v tem tednu nisem dodal, zato sem jih prestavil v naslednji teden.
+
+Kaj sledi: dodati ikone Font Awesome, preveriti aplikacijo na računalniku in telefonu, dokončati README in oddati nalogo.
+
+### 6. teden (9. 12. – 15. 12. 2026)
+
+Načrtovano: dodati ikone Font Awesome, preveriti delovanje aplikacije, dokončati README in oddati nalogo.
+
+Narejeno:
+
+Namestil sem Font Awesome. Ikone uvozim v datoteki `.ts` in jih prikažem s komponento `<fa-icon>`. Na zemljevidu so ikone za približanje, oddaljitev in celozaslonski način (`faPlus`, `faMinus`, `faExpand`), v glavi je ikona za meni na telefonu (`faBars`), na strani Kontakt pa so ikone ob telefonu, e-pošti, naslovu in delovnem času (`faPhone`, `faEnvelope`, `faLocationDot`, `faClock`).
+
+Na telefonu sem popravil zemljevid. Gumbi so se prekrivali, zato sem skril namig, zemljevid naredil visok 60 % zaslona, izbiro podlage pa skril v gumb levo zgoraj.
+
+Težave: ikone v gumbih na zemljevidu niso bile na sredini. Popravil sem jih tako, da imata gumb in ikona `display: flex`.
+
+Preveril sem, da se projekt prevede brez napak (`ng build`), in pregledal vse strani na računalniku in telefonu. Dopolnil sem README s podatkovnim modelom, opisom komponent, navodili za zagon in načrtom nadaljnjega razvoja.
+Kaj sledi: zaledni del v Node.js, podatkovna baza in prava prijava, kot je opisano v razdelku o nadaljnjem razvoju.
+
+## Kaj še ni narejeno in nadaljnji razvoj
+
+Aplikacija je zaenkrat samo čelni del. Vsi podatki so zapisani neposredno v komponentah, obrazci pa ničesar ne pošiljajo.
+
+V nadaljevanju bom:
+- naredil zaledni del v Node.js z REST API-jem in ga povezal s podatkovno bazo po zgornjem podatkovnem modelu,
+- naredil pravo registracijo, prijavo in odjavo s šifriranimi gesli,
+- dodal avtorizacijo, tako da bo administracija dostopna samo administratorju, Moja naročila pa samo prijavljenemu uporabniku,
+- shranjeval naročilo skupaj z označenim območjem na zemljevidu,
+- naredil potrjevanje in zavračanje naročil v administraciji, da se status res spremeni,
+- omogočil nalaganje posnetkov v poročilo,
+- dodal preverjanje vnosov v obrazcih in obvestila po e-pošti ob spremembi statusa,

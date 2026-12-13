@@ -1,13 +1,8 @@
-<div class="tabs">
-  <button type="button" class="tab"
-          [class.selected]="active() === 'active'"
-          (click)="tabChange.emit('active')">
-    Aktivna (3)
-  </button>
-
-  <button type="button" class="tab"
-          [class.selected]="active() === 'done'"
-          (click)="tabChange.emit('done')">
-    Zaključena (2)
-  </button>
-</div>
+<mat-button-toggle-group
+  [value]="active()"
+  (change)="tabChange.emit($event.value)"
+  hideSingleSelectionIndicator
+  aria-label="Izbira naročil">
+  <mat-button-toggle value="active">Aktivna (3)</mat-button-toggle>
+  <mat-button-toggle value="done">Opravljena (2)</mat-button-toggle>
+</mat-button-toggle-group>

@@ -30,54 +30,59 @@ export class BookingLocation implements OnDestroy {
       doubleClickZoom: false,
     });
 
-  const roads = L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
-    { maxZoom: 19 }
-  );
+    const roads = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19 }
+    );
 
-  const places = L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
-    { maxZoom: 19 }
-  );
+    const places = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',
+      { maxZoom: 19 }
+    );
   
-  const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-    maxZoom: 17,
-    attribution: '© OpenStreetMap, SRTM | © OpenTopoMap',
-  });
+    const topo = L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '© OpenStreetMap, SRTM | © OpenTopoMap',
+    });
   
-  const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '© OpenStreetMap',
-  });
-
-  const satellite = L.tileLayer(
-    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
-    {
+    const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '© Esri',
-    }
-  );
+      attribution: '© OpenStreetMap',
+    });
 
-satellite.addTo(this.map);
-roads.addTo(this.map);
-places.addTo(this.map);
-topo.addTo(this.map);
+    const satellite = L.tileLayer(
+      'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+      {
+        maxZoom: 19,
+        attribution: '© Esri',
+      }
+    );
 
-L.control
-  .layers(
-    { Satelit: satellite, Zemljevid: streets, Topografska: topo},
-    { Ceste: roads, 'Meje in kraji': places },
-    { position: 'bottomright', collapsed: false },
-  )
-  .addTo(this.map);
+    satellite.addTo(this.map);
+    roads.addTo(this.map);
+    places.addTo(this.map);
+    topo.addTo(this.map);
 
-    this.polygon = L.polygon([], {
-      color: '#e8590c',
-      weight: 1,
-      fillOpacity: 0.2,
-    }).addTo(this.map);
+    const isMobile = window.innerWidth < 700;
 
-    this.map.on('click', (event: L.LeafletMouseEvent) => this.addPoint(event.latlng));
+    L.control
+      .layers(
+        { Satelit: satellite, Zemljevid: streets, Topografska: topo },
+        { Ceste: roads, 'Meje in kraji': places },
+        {
+          position: isMobile ? 'topleft' : 'bottomright',
+          collapsed: isMobile,
+        }
+      )
+      .addTo(this.map);
+
+        this.polygon = L.polygon([], {
+          color: '#e8590c',
+          weight: 1,
+          fillOpacity: 0.2,
+        }).addTo(this.map);
+
+        this.map.on('click', (event: L.LeafletMouseEvent) => this.addPoint(event.latlng));
   }
 
   private addPoint(point: L.LatLng) {

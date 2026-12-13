@@ -1,4 +1,4 @@
-<div class="field">
-  <label [for]="inputId()">{{ label() }}</label>
-  <input [id]="inputId()" [type]="type()" [placeholder]="placeholder()" />
-</div>
+<mat-form-field appearance="outline" subscriptSizing="dynamic" class="field">
+  <mat-label>{{ label() }}</mat-label>
+  <input matInput [id]="inputId()" [type]="type()" [placeholder]="placeholder()" />
+</mat-form-field>

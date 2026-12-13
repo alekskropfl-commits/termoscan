@@ -51,6 +51,21 @@
 
 @media (max-width: 600px) {
   .map {
-    min-height: 320px;
+    min-height: 60vh;
+  }
+
+  .map-hint {
+    display: none;
+  }
+
+  .map-actions {
+    bottom: 12px;
+    left: 12px;
+    gap: 6px;
+  }
+
+  .map-btn {
+    padding: 8px 10px;
+    font-size: 14px;
   }
 }
